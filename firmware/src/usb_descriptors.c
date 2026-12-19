@@ -1,12 +1,11 @@
 /**
- * PicoLink (lite) - USB descriptors
+ * Pico-Sloptooth USB descriptors
  *
- * Release build: a single Bluetooth HCI function (class E0/01/01, bound by the
- * inbox BTHUSB / btusb drivers). Nothing else is exposed - no serial port, no
- * mass-storage drive.
+ * Release: Bluetooth HCI function (class E0/01/01, bound by inbox
+ * BTHUSB / btusb drivers).
  *
- * Debug build (-DPICOLINK_DEBUG_CDC): additionally exposes one CDC serial port
- * that streams a log and accepts STATUS / BOOTLOADER.
+ * Debug: (-DPICOLINK_DEBUG_CDC) - opens a CDC serial port
+ * for log streaming. Accepts STATUS / BOOTLOADER.
  */
 #include <string.h>
 #include "tusb.h"
@@ -17,8 +16,8 @@
 #define USB_PID   0x986A
 #define USB_BCD   0x0200
 
-/* Class is declared per-interface (Misc/IAD) because the BTH descriptor
- * macro carries an Interface Association Descriptor. */
+/* Class is declared per-interface (Misc/IAD). 
+ * BTH descriptor macro carries an Interface Association Descriptor. */
 tusb_desc_device_t const desc_device = {
     .bLength            = sizeof(tusb_desc_device_t),
     .bDescriptorType    = TUSB_DESC_DEVICE,
@@ -86,15 +85,15 @@ uint8_t const *tud_descriptor_configuration_cb(uint8_t index) {
 static char serial_str[2 * PICO_UNIQUE_BOARD_ID_SIZE_BYTES + 1];
 
 char const *string_desc_arr[] = {
-    (const char[]){0x09, 0x04},        /* 0: language = English (US)    */
-    "HUNT3R0F SlopLabs",                   /* 1: manufacturer               */
+    (const char[]){0x09, 0x04}, /* 0: language = EN-US */
+    "Raspberry PI", /* 1: manufacturer */
 #ifdef PICOLINK_DEBUG_CDC
-    "SlopTooth Adapter Lite (debug)", /* 2: product                  */
+    "Sloptooth Adapter (debug)", /* 2: product */
 #else
-    "SlopTooth Adapter Lite",       /* 2: product                    */
+    "Sloptooth Adapter", /* 2: product */
 #endif
-    serial_str,                        /* 3: serial (chip unique id)    */
-    "SlopTooth Debug Log",              /* 4: CDC (debug build only)     */
+    serial_str, /* 3: serial (unique chip identifier) */
+    "Sloptooth Debug Log", /* 4: CDC (debug exclusive) */
 };
 
 static uint16_t _desc_str[32];
