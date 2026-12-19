@@ -1,9 +1,5 @@
-/**
- * PicoLink (lite) - transparent HCI bridge: CYW43439 radio <-> USB BTH class
- *
- * The Pico does no Bluetooth processing; it only moves HCI packets between
- * the controller and the host's own Bluetooth stack.
- */
+/* Pico-Sloptooth - transparent HCI bridge: CYW43439 radio <-> USB BTH class */
+
 #include <string.h>
 #include "pico/stdlib.h"
 #include "pico/cyw43_arch.h"
@@ -30,15 +26,15 @@ static __attribute__((aligned(4))) uint8_t tx_buf[HDR + 4 + 1024];
 /* "a USB transfer is in flight on this endpoint" flags (cleared by the
  * completion callbacks, or by hci_bridge_usb_reset() when the bus resets) */
 static volatile bool evt_busy, acl_busy, sco_busy;
-static uint32_t evt_since, acl_since, sco_since;     /* when each was armed */
-static volatile bool flush_pending;                  /* discard stale controller data */
+static uint32_t evt_since, acl_since, sco_since; /* time since armed */
+static volatile bool flush_pending; /* flush controller cache */
 static volatile bool bt_work;
 static bool hci_up;
 
-#define BUSY_TIMEOUT_MS         1000  /* a lane busy this long (host awake) is stuck */
-#define RD_ERR_FAULT              16  /* consecutive read errors before an HCI reset */
-#define WR_ERR_FAULT               8
-#define RECOVER_BACKOFF_MS      3000
+#define BUSY_TIMEOUT_MS      1000 
+#define RD_ERR_FAULT         16
+#define WR_ERR_FAULT         8
+#define RECOVER_BACKOFF_MS   3000
 
 static hci_health_t health;
 static absolute_time_t next_recover;
@@ -47,9 +43,9 @@ static inline uint32_t now_ms(void) { return to_ms_since_boot(get_absolute_time(
 
 void cyw43_bluetooth_hci_process(void) { bt_work = true; }
 
-/* satisfy references from the cyw43 arch glue; we run no BTstack */
+/* satisfy references from the cyw43 arch glue without built-in BT stack */
 #include "pico/async_context.h"
-bool btstack_cyw43_init(async_context_t *context)   { (void)context; return true; }
+bool btstack_cyw43_init(async_context_t *context) { (void)context; return true; }
 void btstack_cyw43_deinit(async_context_t *context) { (void)context; }
 
 bool hci_bridge_init(void) {
@@ -202,11 +198,8 @@ void hci_bridge_task(void) {
     }
 }
 
-/* ---- bus-error recovery -------------------------------------------------- */
-/* Only real SPI/bus errors trigger a recovery. Silence from the controller is
- * NOT treated as a fault: an idle radio legitimately says nothing for long
- * periods (e.g. while the PC sleeps), and resetting the controller behind the
- * host's back leaves the host's driver out of sync with it. */
+/* ----------------------- bus-error recovery ----------------------- */
+/* True SPI/bus errors trigger recovery sequence. Do NOT error from controller silence. */
 
 hci_health_t hci_bridge_health(void) { return health; }
 
