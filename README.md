@@ -1,4 +1,4 @@
-# PicoLink lite
+# Pico-SlopTooth (PicoLink lite)
 
 Turn a **Raspberry Pi Pico W / Pico 2 W** into a plain **USB Bluetooth + BLE
 dongle**. Windows and Linux use their built-in drivers (`BTHUSB` / `btusb`);
