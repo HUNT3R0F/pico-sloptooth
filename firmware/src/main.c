@@ -1,8 +1,6 @@
 /**
  * PicoLink (lite) - USB Bluetooth/BLE dongle firmware for Raspberry Pi Pico W / Pico 2 W
  *
- * Derived from IONITY PicoLink, (c) 2026 Ionity Global (Pty) Ltd, MIT licensed.
- *
  * The Pico is a transparent HCI bridge: the PC's own Bluetooth stack talks to
  * the on-board CYW43439 radio through a standard USB Bluetooth class device.
  *
@@ -38,7 +36,7 @@ void tud_umount_cb(void) {
 void tud_suspend_cb(bool remote_wakeup_en) {
     (void)remote_wakeup_en;
     g_pl.usb_suspended = true;
-    logf_pl("USB suspended (host asleep/idle)");
+    logf_pl("USB suspended");
 }
 
 void tud_resume_cb(void) {
@@ -94,7 +92,7 @@ int main(void) {
     }
     if (!bt_ok) {
         g_pl.radio = RADIO_OFF;
-        logf_pl("Radio unavailable - is this a W board?");
+        logf_pl("Wireless radio unavailable or does not exist");
     }
 
     tusb_init();
