@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# PicoLink lite - flash helper (Linux)
-# Hold BOOTSEL while plugging the Pico in, then run this.
-# Auto-detects the board: RPI-RP2 = Pico W, RP2350 = Pico 2 W.
+# Pico-Sloptooth lite - linux flash utility
+# Run flash script and follow instructions.
+# Your Pico board will be detected and flashed automagically: RPI-RP2 = Pico W, RP2350 = Pico 2W.
 set -euo pipefail
 DIR="$(dirname "$0")/../firmware/prebuilt"
 
-echo "[*] Waiting for a Pico boot drive (hold BOOTSEL while plugging in)..."
+echo "[*] Connect Pico USB while holding BOOTSEL. Waiting for connection..."
 for _ in $(seq 120); do
   LINE=$(lsblk -o LABEL,MOUNTPOINT,PATH -nr 2>/dev/null | awk '$1=="RPI-RP2" || $1=="RP2350" {print; exit}')
   if [ -n "${LINE:-}" ]; then
@@ -22,11 +22,11 @@ for _ in $(seq 120); do
       echo "[*] $LABEL board at $MNT — flashing $UF2"
       cp "$DIR/$UF2" "$MNT/"
       sync
-      echo "[OK] Flashed — dongle rebooting as a Bluetooth dongle"
+      echo "[OK] Flash Completed - Rebooting"
       exit 0
     fi
   fi
   sleep 1
 done
-echo "No Pico boot drive appeared (RPI-RP2 / RP2350)." >&2
+echo "TIMED OUT: No boot device found." >&2
 exit 1
