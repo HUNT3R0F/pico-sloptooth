@@ -1,4 +1,5 @@
-/** PicoLink (lite) - debug-only ring-buffered log + CDC console */
+/* Pico-Sloptooth - debug build ring-buffered log + CDC console */
+
 #ifdef PICOLINK_DEBUG_CDC
 
 #include <stdio.h>
@@ -15,9 +16,9 @@
 #define LOG_LINES      64
 
 static char     lines[LOG_LINES][LOG_LINE_LEN];
-static uint32_t head;          /* next slot to write            */
-static uint32_t total;         /* lines ever written            */
-static uint32_t cdc_sent;      /* lines already pushed to CDC   */
+static uint32_t head; /* next slot to write */
+static uint32_t total; /* lines ever written */
+static uint32_t cdc_sent; /* total lines pushed to CDC */
 
 void log_init(void) {
     memset(lines, 0, sizeof(lines));
@@ -41,7 +42,7 @@ void logf_pl(const char *fmt, ...) {
     total++;
 }
 
-static const char *log_get(uint32_t back) {      /* back: 1 = newest */
+static const char *log_get(uint32_t back) { /* back: 1 = newest */
     if (back == 0 || back > LOG_LINES || back > total) return NULL;
     return lines[(head + LOG_LINES - back) % LOG_LINES];
 }
