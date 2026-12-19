@@ -1,7 +1,7 @@
 # Pico-Sloptooth
 
-Unintelligence of the artificial variety consumed nearly half of lake Michigan to bring you the convenience of using a RPi Pico W or 2W as a cheap transparent bluetooth adapter, and even made a description. You're welcome.
-Transparent mode simply means that windows will gain a bluetooth connection menu in the settings tray (yay) instead of connecting to the Pico directly.
+Unintelligence of the artificial variety consumed nearly half of Lake Michigan to bring you the convenience of using a RPi Pico W or 2W as a cheap transparent bluetooth adapter, and it even made a description! You're welcome.
+Simply stated, transparent mode means that windows will gain a bluetooth connection menu in the settings tray (yay) instead of connecting peripherals to the Pico and forwarding their inputs.
 Created to make mobile passkeys work on devices without internal wireless chips. Other features that may present themselves are complimentary and not guaranteed to work.
 
 Pico W boards may work with this firmware, however, functionality has not been confirmed yet. But who knows!
