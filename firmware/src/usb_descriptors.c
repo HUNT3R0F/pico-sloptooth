@@ -87,14 +87,14 @@ static char serial_str[2 * PICO_UNIQUE_BOARD_ID_SIZE_BYTES + 1];
 
 char const *string_desc_arr[] = {
     (const char[]){0x09, 0x04},        /* 0: language = English (US)    */
-    "IONITY Global",                   /* 1: manufacturer               */
+    "HUNT3R0F SlopLabs",                   /* 1: manufacturer               */
 #ifdef PICOLINK_DEBUG_CDC
-    "IONITY PicoLink BT Dongle (debug)", /* 2: product                  */
+    "SlopTooth Adapter Lite (debug)", /* 2: product                  */
 #else
-    "IONITY PicoLink BT Dongle",       /* 2: product                    */
+    "SlopTooth Adapter Lite",       /* 2: product                    */
 #endif
     serial_str,                        /* 3: serial (chip unique id)    */
-    "PicoLink Debug Log",              /* 4: CDC (debug build only)     */
+    "SlopTooth Debug Log",              /* 4: CDC (debug build only)     */
 };
 
 static uint16_t _desc_str[32];
