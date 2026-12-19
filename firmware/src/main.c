@@ -1,12 +1,12 @@
 /**
- * PicoLink (lite) - USB Bluetooth/BLE dongle firmware for Raspberry Pi Pico W / Pico 2 W
+ * Pico-Sloptooth - USB Bluetooth/BLE adapter firmware for Raspberry Pi Pico W / Pico 2W
  *
- * The Pico is a transparent HCI bridge: the PC's own Bluetooth stack talks to
- * the on-board CYW43439 radio through a standard USB Bluetooth class device.
+ * Sloptooth firmware acts as a transparent HCI bridge: the host's Bluetooth stack controls
+ * the on-board CYW43439 radio as a generic USB Bluetooth class device.
  *
- * LED (green, on the radio chip): solid = radio up and USB bus active,
- *                                 off   = PC asleep / USB bus suspended,
- *                                 blink = radio failed to start.
+ * Mainboard LED status symbols: solid = BT radio and USB bus active,
+ *                               off   = USB bus suspended,
+ *                               blink = BT radio failed to start.
  */
 #include <string.h>
 #include "pico/stdlib.h"
@@ -80,7 +80,7 @@ int main(void) {
     g_pl.radio = RADIO_ON;
 
     log_init();
-    logf_pl("PicoLink lite v%s", PICOLINK_VERSION);
+    logf_pl("Pico-Sloptooth v%s", PICOLINK_VERSION);
 
     bool bt_ok = false;
     if (cyw43_arch_init() != 0) {
