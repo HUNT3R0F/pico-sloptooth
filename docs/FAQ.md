@@ -1,15 +1,15 @@
-# Pico-SlopTooth (PicoLink lite) - FAQ
+# Pico-Slopooth - FAQ
 
 **Do I need a custom driver for bluetooth functionality?** 
 
-No. Your Pico will enumerate as a standard USB Bluetooth radio (class
-`E0/01/01`), so Windows binds its inbox `BTHUSB` driver and Linux binds
+No. Your Pico will act as a standard USB Bluetooth radio (class
+`E0/01/01`). Windows binds its inbox `BTHUSB` driver and Linux binds
 `btusb`.
 
  
 **Why Rebuild PicoLink?**
 
-Firstly, PicoLink implements numerous unnecessary features and minor annoyances that are removed from Pico-SlopTooth for your convenience
+Firstly, PicoLink implements numerous features and minor annoyances that are removed from Pico-Sloptooth for your convenience and mine.
 
 Secondly, two major bugs exist in the original firmware, both relating to how windows handles USB in sleep mode:
 
@@ -29,6 +29,7 @@ Secondly, two major bugs exist in the original firmware, both relating to how wi
 These are fixed by code analysis and a host-side simulation
 (`firmware/tests/`).
 
+Note: Connecting audio devices MAY create temporary issues with future connections on windows devices. Reconnecting USB usually fixes this immediately.
  
 **Why does the mainboard LED disable even while power is connected?**
 
@@ -44,12 +45,13 @@ No. USB power-on is not a feature of this firmware.
 
 **Can I also use my Pico as a wifi adapter?**
 
-Unlike PicoLink, Wi-Fi OTA debug functionality is not provided with this firmware due to the feature being entirely unnecessary.
+Pico-Sloptooth does not currently support 2.4 GHz network tethering.
 
 
 **Does call audio (HFP) work?**
 
-SCO voice is bridged over the USB isochronous endpoints (unchanged from PicoLink).
+Hopefully: SCO voice is bridged over the USB isochronous endpoints.
+Bluetooth audio devices are not guaranteed to function.
 
 
 **Which OSes are supported?**
