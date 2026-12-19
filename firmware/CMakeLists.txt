@@ -33,9 +33,9 @@ target_compile_definitions(picolink_lite PRIVATE
 
 if(PICOLINK_DEBUG_CDC)
     target_compile_definitions(picolink_lite PRIVATE PICOLINK_DEBUG_CDC=1)
-    set(PL_NAME "PicoLink lite (debug)")
+    set(PL_NAME "SlopTooth Lite (debug)")
 else()
-    set(PL_NAME "PicoLink lite")
+    set(PL_NAME "SlopTooth Lite")
 endif()
 
 # pico_cyw43_arch_poll: radio driver without any network stack (no lwIP, no Wi-Fi
@@ -49,6 +49,6 @@ target_link_libraries(picolink_lite
 )
 
 pico_set_program_name(picolink_lite "${PL_NAME}")
-pico_set_program_version(picolink_lite "1.6.0")
+pico_set_program_version(picolink_lite "1.0.1")
 
 pico_add_extra_outputs(picolink_lite)
