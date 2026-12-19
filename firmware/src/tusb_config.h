@@ -1,5 +1,5 @@
 /**
- * PicoLink (lite) - TinyUSB configuration
+ * Pico-Sloptooth - TinyUSB configuration
  * Release: Bluetooth HCI only.  Debug (-DPICOLINK_DEBUG_CDC): + one CDC log port.
  */
 #ifndef _TUSB_CONFIG_H_
