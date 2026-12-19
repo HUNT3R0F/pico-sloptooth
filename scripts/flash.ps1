@@ -1,10 +1,10 @@
-<# PicoLink lite - flash helper (Windows)
-   Hold BOOTSEL while plugging the Pico in, then run this.
-   Auto-detects the board: RPI-RP2 drive = Pico W, RP2350 drive = Pico 2 W. #>
+<# Pico-Sloptooth lite - windows powershell flash utility
+   Run flash script and follow instructions.
+   Your Pico board will be detected and flashed automagically: RPI-RP2 = Pico W, RP2350 = Pico 2W. #>
 $ErrorActionPreference = 'Stop'
 $dir = Join-Path $PSScriptRoot '..\firmware\prebuilt'
 
-Write-Host '[*] Waiting for a Pico boot drive (hold BOOTSEL while plugging in)...'
+Write-Host '[*] Connect Pico USB while holding BOOTSEL. Waiting for connection...'
 for ($i = 0; $i -lt 120; $i++) {
   $v = Get-Volume -ErrorAction SilentlyContinue |
        Where-Object { $_.FileSystemLabel -match '^(RPI-RP2|RP2350)$' } |
@@ -15,9 +15,9 @@ for ($i = 0; $i -lt 120; $i++) {
     if (-not (Test-Path $src)) { throw "UF2 not found: $src" }
     Write-Host ("[*] {0} board on {1}: — flashing {2}" -f $v.FileSystemLabel, $v.DriveLetter, $uf2)
     Copy-Item $src "$($v.DriveLetter):\" -Force
-    Write-Host '[OK] Flashed — dongle rebooting as a Bluetooth dongle' -ForegroundColor Green
+    Write-Host '[OK] Flash Completed - Rebooting' -ForegroundColor Green
     exit 0
   }
   Start-Sleep 1
 }
-throw 'No Pico boot drive appeared (RPI-RP2 / RP2350).'
+throw 'TIMED OUT: No boot device found.'
