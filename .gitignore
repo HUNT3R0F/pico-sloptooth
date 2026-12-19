@@ -1,0 +1,17 @@
+# build outputs
+build/
+firmware/build/
+*.elf
+*.bin
+*.hex
+*.dis
+*.map
+# keep the shipped prebuilt UF2s
+!firmware/prebuilt/*.uf2
+
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/
