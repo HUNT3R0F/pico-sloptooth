@@ -1,6 +1,5 @@
 /**
  * PicoLink (lite) - common definitions
- * Original project: IONITY PicoLink, (c) 2026 Ionity Global (Pty) Ltd, MIT licensed (code).
  */
 #ifndef PICOLINK_H
 #define PICOLINK_H
@@ -8,8 +7,8 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#define PICOLINK_VERSION      "1.6.0"
-#define PICOLINK_PRODUCT      "IONITY PicoLink"
+#define PICOLINK_VERSION      "1.0.1"
+#define PICOLINK_PRODUCT      "Generic Sloptooth Adapter"
 
 typedef enum {
     RADIO_OFF = 0,      /* controller failed to start (LED blinks) */
